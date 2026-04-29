@@ -1,0 +1,34 @@
+<div class="container mt-4">
+  <h1 class="mb-4">🗣️ Les Gossips</h1>
+
+  <%# link_to génère un lien HTML <a>.
+      Premier argument : le texte du lien.
+      Deuxième argument : le chemin (new_gossip_path génère "/gossips/new").
+      class: est l'attribut HTML class pour Bootstrap. %>
+  <%= link_to "Nouveau gossip", new_gossip_path, class: "btn btn-primary mb-3" %>
+
+  <%# On boucle sur @gossips (défini dans le controller).
+      Chaque "gossip" est un objet avec ses attributs : .title, .user, .comments, etc. %>
+  <% @gossips.each do |gossip| %>
+    <div class="card mb-3">
+      <div class="card-body">
+
+        <%# link_to avec gossip_path(gossip) génère un lien vers "/gossips/:id".
+            Rails est assez intelligent pour que link_to gossip.title, gossip
+            soit équivalent à link_to gossip.title, gossip_path(gossip). %>
+        <h5 class="card-title"><%= link_to gossip.title, gossip_path(gossip) %></h5>
+
+        <p class="text-muted">
+          <%# gossip.user retourne l'objet User auteur du gossip (grâce à belongs_to).
+              On fait ensuite un lien vers sa page avec user_path(gossip.user). %>
+          Par <%= link_to gossip.user.first_name, user_path(gossip.user) %>
+
+          <%# .count fait un COUNT SQL pour compter les commentaires liés.
+              C'est plus performant que .all.length car ça ne charge pas les objets. %>
+          · <%= gossip.comments.count %> commentaire(s)
+        </p>
+
+      </div>
+    </div>
+  <% end %>
+</div>

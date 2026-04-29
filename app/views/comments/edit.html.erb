@@ -1,0 +1,23 @@
+<div class="container mt-4">
+  <h1>Modifier le commentaire</h1>
+
+  <%# [@gossip, @comment] pour que Rails génère la bonne URL PATCH nested :
+      PATCH /gossips/:gossip_id/comments/:id %>
+  <%= form_with model: [@gossip, @comment] do |f| %>
+    <div class="mb-3">
+      <%# Le champ sera pré-rempli avec le contenu actuel du commentaire. %>
+      <%= f.text_area :content, class: "form-control", rows: 3 %>
+    </div>
+    <%= f.submit "Mettre à jour", class: "btn btn-warning" %>
+  <% end %>
+
+  <%# Bouton de suppression depuis la page d'édition du commentaire.
+      Pratique pour supprimer sans retourner sur le gossip. %>
+  <%= link_to "Supprimer ce commentaire",
+      gossip_comment_path(@gossip, @comment),
+      method: :delete,
+      data: { confirm: "Supprimer définitivement ?" },
+      class: "btn btn-danger ms-2" %>
+
+  <%= link_to "Annuler", gossip_path(@gossip), class: "btn btn-secondary ms-2" %>
+</div>

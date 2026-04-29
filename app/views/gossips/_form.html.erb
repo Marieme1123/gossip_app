@@ -1,0 +1,27 @@
+<%# Le underscore "_" devant le nom indique que c'est un PARTIAL (vue partielle).
+    Un partial est un morceau de vue réutilisable.
+    Ici ce formulaire est utilisé à la fois par new.html.erb et edit.html.erb.
+    La variable "gossip" est passée par le render depuis la vue parente. %>
+
+<%# form_with détecte automatiquement si l'objet est nouveau (=> POST /gossips)
+    ou existant (=> PATCH /gossips/:id). Très pratique pour réutiliser le même form ! %>
+<%= form_with model: gossip do |f| %>
+
+  <div class="mb-3">
+    <%# f.label génère un <label> HTML pointant vers le champ correspondant. %>
+    <%= f.label :title, "Titre" %>
+    <%# f.text_field génère un <input type="text"> lié à l'attribut :title du gossip.
+        En mode édition, il sera automatiquement pré-rempli avec la valeur actuelle ! %>
+    <%= f.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :content, "Contenu" %>
+    <%# f.text_area génère un <textarea> pour du texte long. %>
+    <%= f.text_area :content, class: "form-control", rows: 5 %>
+  </div>
+
+  <%# f.submit génère le bouton de soumission.
+      Rails adapte automatiquement le texte : "Créer Gossip" ou "Mettre à jour Gossip". %>
+  <%= f.submit class: "btn btn-success" %>
+<% end %>

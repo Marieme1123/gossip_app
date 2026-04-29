@@ -1,0 +1,17 @@
+<div class="container mt-4">
+  <h1><%= @user.first_name %> <%= @user.last_name %></h1>
+
+  <ul class="list-group mb-3">
+    <li class="list-group-item">📧 Email : <%= @user.email %></li>
+    <li class="list-group-item">🎂 Âge : <%= @user.age %> ans</li>
+    <li class="list-group-item">📝 Description : <%= @user.description %></li>
+
+    <%# @user.city retourne l'objet City grâce à belongs_to :city.
+        On crée un lien vers la page de cette ville. %>
+    <li class="list-group-item">
+      📍 Ville : <%= link_to @user.city.name, city_path(@user.city) %>
+    </li>
+  </ul>
+
+  <%= link_to "Retour", :back, class: "btn btn-secondary" %>
+</div>

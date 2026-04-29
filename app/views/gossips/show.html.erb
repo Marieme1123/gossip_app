@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <h1><%= @gossip.title %></h1>
+  <p><%= @gossip.content %></p>
+
+  <p>
+    <%# On accède à l'auteur via @gossip.user (relation belongs_to).
+        Puis à sa ville via @gossip.user.city (relation belongs_to du user).
+        On crée des liens vers leurs pages show respectives. %>
+    Par <%= link_to "#{@gossip.user.first_name} #{@gossip.user.last_name}", user_path(@gossip.user) %>
+    · Ville : <%= link_to @gossip.user.city.name, city_path(@gossip.user.city) %>
+  </p>
+
+  <%# Liens d'action sur le gossip %>
+  <%= link_to "Éditer", edit_gossip_path(@gossip), class: "btn btn-warning" %>
+
+  <%# Pour DELETE, on ne peut pas juste mettre une URL car les navigateurs
+      n'envoient que GET et POST. Rails utilise un formulaire caché avec method: :delete
+      et data: { confirm: } affiche une boîte de dialogue de confirmation. %>
+  <%= link_to "Supprimer", gossip_path(@gossip), method: :delete,
+      data: { confirm: "Tu veux vraiment supprimer ce gossip ?" }, class: "btn btn-danger" %>
+
+  <%= link_to "Retour à la liste", gossips_path, class: "btn btn-secondary" %>
+
+  <hr>
+
+  <h3>Commentaires (<%= @gossip.comments.count %>)</h3>
+
+  <%# On boucle sur les commentaires du gossip (grâce au has_many :comments). %>
+  <% @gossip.comments.each do |comment| %>
+    <div class="card mb-2">
+      <div class="card-body">
+        <%# comment.user retourne l'auteur du commentaire (belongs_to :user). %>
+        <p><strong><%= comment.user.first_name %></strong> : <%= comment.content %></p>
+
+        <%# edit_gossip_comment_path nécessite les DEUX objets car les comments
+            sont imbriqués dans les gossips (nested resources). %>
+        <%= link_to "Modifier", edit_gossip_comment_path(@gossip, comment), class: "btn btn-sm btn-warning" %>
+        <%= link_to "Supprimer", gossip_comment_path(@gossip, comment),
+            method: :delete, class: "btn btn-sm btn-danger" %>
+      </div>
+    </div>
+  <% end %>
+
+  <h4 class="mt-3">Ajouter un commentaire</h4>
+
+  <%# form_with construit automatiquement le bon formulaire selon les objets passés.
+      Ici [@gossip, @comment] dit à Rails :
+      - Le commentaire est lié au gossip
+      - L'URL sera POST /gossips/:gossip_id/comments
+      @comment a été créé vide dans le controller (Comment.new). %>
+  <%= form_with model: [@gossip, @comment] do |f| %>
+    <div class="mb-3">
+      <%# f.text_area génère un <textarea> lié au champ :content du commentaire. %>
+      <%= f.text_area :content, class: "form-control", placeholder: "Ton commentaire..." %>
+    </div>
+    <%= f.submit "Commenter", class: "btn btn-primary" %>
+  <% end %>
+</div>
